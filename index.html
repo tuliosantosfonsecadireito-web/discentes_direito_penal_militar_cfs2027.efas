@@ -2,180 +2,155 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
-  <title>DidáticaIA v4.0 — Portal dos Discentes (CFS 2027 · EFAS)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+    <title>DidáticaIA v4.0 — Portal dos Discentes (CFS 2027 · EFAS)</title>
+    <link rel="stylesheet" href="assets/style.css" />
 </head>
 
-<body>
-  <!-- ===== HEADER ===== -->
-  <header class="portal-header">
-    <div class="header-container">
-      <div class="header-brand">
-        <div class="brand-logo">
-          <img src="assets/escudo_pmmg.png" alt="PMMG" />
+<body class="antialiased selection:bg-[#A8925A]/30 selection:text-foreground">
+    <!-- Header -->
+    <header class="portal-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <img src="assets/escudo_pmmg.png" alt="PMMG" class="brand-logo" />
+                <div class="brand-info">
+                    <h2>DidáticaIA v4.0</h2>
+                    <span class="portal-type">Portal dos Discentes — Aberto / Sem Senha</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="https://tuliosantosfonsecadireito-web.github.io/didaticaia-coordenador-docentes-cfs2027/"
+                    target="_blank" class="btn-coordenador">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z" />
+                    </svg>
+                    Portal Coordenador
+                </a>
+            </nav>
         </div>
-        <div class="brand-info">
-          <h2>DidáticaIA <span class="version-badge">v4.0</span></h2>
-          <span class="user-badge">🎓 Portal dos Discentes — Aberto / Sem Senha</span>
-        </div>
-      </div>
+    </header>
 
-      <nav class="header-nav">
-        <a href="https://tuliosantosfonsecadireito-web.github.io/didaticaia-coordenador-docentes-cfs2027/"
-          target="_blank" class="nav-btn nav-coordenador">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z" />
-          </svg>
-          <span>Portal Coordenador</span>
-        </a>
-      </nav>
+    <!-- Main Content -->
+    <main class="portal-main">
+        <!-- Hero -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Bem-vindo, Discente</h1>
+                <p>DidáticaIA v4.0 — Direito Penal Militar · CFS 2027 · EFAS / APM-PMMG</p>
+                <p class="hero-note">Acesso aberto — sem necessidade de senha. Todos os materiais estão disponíveis para
+                    estudo.</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Versões de Slides</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Decks por versão</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Materiais liberados</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide Decks -->
+        <section class="decks-section">
+            <h2 class="section-title">Decks de Slides Disponíveis</h2>
+            <p class="section-desc">Escolha a versão de slides que deseja estudar. Todas as versões estão homologadas
+                para uso dos discentes.</p>
+            <div class="decks-grid" id="decks-grid">
+                <!-- Decks injected by JS -->
+            </div>
+        </section>
+
+        <!-- Tooltip Engine -->
+        <section class="tooltip-section">
+            <h2 class="section-title">Motor de Tooltips Normativos & Jurisprudência TJMMG</h2>
+            <p class="section-desc">Clique nos artigos citados para visualizar o texto legal integral, resumo de acórdão
+                do TJMMG e link direto para o Planalto/ALMG.</p>
+            <div class="tooltip-demo">
+                <span class="legal-term" data-article="art9">Art. 9º CPM</span>,
+                <span class="legal-term" data-article="art163">Art. 163 CPM</span>,
+                <span class="legal-term" data-article="art187">Art. 187 CPM</span>,
+                <span class="legal-term" data-article="art203">Art. 203 CPM</span>,
+                <span class="legal-term" data-article="art226">Art. 226 CPM</span>,
+                <span class="legal-term" data-article="art298">Art. 298 CPM</span>,
+                <span class="legal-term" data-article="art305">Art. 305 CPM</span>,
+                <span class="legal-term" data-article="lei13869">Lei 13.869/2019</span>,
+                <span class="legal-term" data-article="cf88">CF/88</span>
+            </div>
+        </section>
+
+        <!-- Apostila & References -->
+        <section class="apostila-section" id="apostila-section">
+            <h2 class="section-title">Apostila & Referências ABNT NBR 6023</h2>
+            <div class="apostila-content">
+                <div class="apostila-card">
+                    <h3>Apostila de Direito Penal Militar — CFS 2027</h3>
+                    <p>Material didático completo com toda a densidade dos conteúdos anteriores, expurgando normas
+                        revogadas.</p>
+                    <button class="btn-apostila-download" onclick="downloadApostila()">📄 Baixar Apostila (PDF)</button>
+                </div>
+                <div class="apostila-card">
+                    <h3>Referências Normativas (ABNT NBR 6023)</h3>
+                    <ul class="references-list">
+                        <li>BRASIL. Código Penal Militar. Decreto-Lei nº 1.001, de 21 de outubro de 1969. Compilado com
+                            as alterações da Lei nº 14.688/2023. Disponível em:
+                            https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001compilado.htm</li>
+                        <li>BRASIL. Constituição da República Federativa do Brasil. Constituição de 1988. Compilada.
+                            Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
+                        </li>
+                        <li>BRASIL. Lei nº 13.869, de 8 de julho de 2019. Define o crime de abuso de autoridade.
+                            Disponível em: http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2019/lei/l13869.htm</li>
+                        <li>BRASIL. Lei nº 14.688, de 30 de maio de 2023. Altera o Decreto-Lei nº 1.001/1969 (Código
+                            Penal Militar). Disponível em:
+                            http://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14688.htm</li>
+                        <li>MINAS GERAIS. Lei Estadual nº 14.310, de 28 de junho de 2002. Código de Ética e Disciplina
+                            Militar (CEDM). Disponível em: https://www.almg.gov.br/</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tooltip Popover -->
+    <div id="tooltip-popover" class="tooltip-popover hidden">
+        <div class="tooltip-content">
+            <div class="tooltip-header">
+                <span class="tooltip-article-title" id="tooltip-article-title"></span>
+                <button class="btn-close-tooltip" id="btn-close-tooltip">×</button>
+            </div>
+            <div class="tooltip-body">
+                <div class="tooltip-section-item">
+                    <h4>Texto Legal Integral</h4>
+                    <p id="tooltip-text-legal"></p>
+                </div>
+                <div class="tooltip-section-item">
+                    <h4>Legislação de Regência</h4>
+                    <p id="tooltip-regencia"></p>
+                </div>
+                <div class="tooltip-section-item">
+                    <h4>Jurisprudência TJMMG (Resumo Didático Anonimizado)</h4>
+                    <p id="tooltip-jurisprudencia"></p>
+                </div>
+                <div class="tooltip-section-item">
+                    <h4>Link Oficial</h4>
+                    <a id="tooltip-link-oficial" target="_blank" rel="noopener noreferrer">Acessar no Planalto /
+                        ALMG</a>
+                </div>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="portal-main">
-    <!-- Hero -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <div class="hero-badges">
-          <span class="badge badge-success">● Acesso Aberto</span>
-          <span class="badge badge-info">● Sem Senha</span>
-          <span class="badge badge-warning">● 100% Integridade</span>
-        </div>
-        <h1>Bem-vindo, Discente</h1>
-        <p class="hero-subtitle">DidáticaIA v4.0 — Direito Penal Militar · CFS 2027 · EFAS / APM-PMMG</p>
-        <div class="hero-stats">
-          <div class="stat-card">
-            <div class="stat-icon">📊</div>
-            <span class="stat-number">5</span>
-            <span class="stat-label">Versões de Slides</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">📁</div>
-            <span class="stat-number">15</span>
-            <span class="stat-label">Decks Disponíveis</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">🔓</div>
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Materiais Liberados</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide Decks Grid -->
-    <section class="decks-section">
-      <div class="section-header">
-        <h2 class="section-title">Decks de Slides Disponíveis</h2>
-        <p class="section-desc">Escolha a versão e o deck para estudar. Todas as versões estão homologadas para uso dos
-          discentes.</p>
-      </div>
-      <div class="decks-grid" id="decks-grid">
-        <!-- Decks injected by JS -->
-      </div>
-    </section>
-
-    <!-- Tooltip Engine -->
-    <section class="tooltip-section">
-      <div class="section-header">
-        <h2 class="section-title">Motor de Tooltips Normativos & Jurisprudência TJMMG</h2>
-        <p class="section-desc">Clique nos artigos citados para visualizar o texto legal integral, resumo de acórdão do
-          TJMMG e link direto para o Planalto/ALMG.</p>
-      </div>
-      <div class="tooltip-demo">
-        <span class="legal-term" data-article="art9">Art. 9º CPM</span>,
-        <span class="legal-term" data-article="art163">Art. 163 CPM</span>,
-        <span class="legal-term" data-article="art187">Art. 187 CPM</span>,
-        <span class="legal-term" data-article="art203">Art. 203 CPM</span>,
-        <span class="legal-term" data-article="art226">Art. 226 CPM</span>,
-        <span class="legal-term" data-article="art298">Art. 298 CPM</span>,
-        <span class="legal-term" data-article="art305">Art. 305 CPM</span>,
-        <span class="legal-term" data-article="lei13869">Lei 13.869/2019</span>,
-        <span class="legal-term" data-article="cf88">CF/88</span>
-      </div>
-    </section>
-
-    <!-- Apostila & References -->
-    <section class="apostila-section" id="apostila-section">
-      <div class="section-header">
-        <h2 class="section-title">Apostila 10x Mais Densa & Referências ABNT NBR 6023</h2>
-        <p class="section-desc">Material didático completo com referências normativas conforme a ABNT NBR 6023.</p>
-      </div>
-      <div class="apostila-content">
-        <div class="apostila-card">
-          <h3>Apostila de Direito Penal Militar — CFS 2027</h3>
-          <p>Incorporação de toda a densidade dos materiais antigos (CFO 2018, Cap Clodoaldo, Cel Gilmar, Coimbra Neves,
-            MTP), expurgando normas revogadas.</p>
-          <button class="btn-apostila-download" onclick="downloadApostila()">📄 Baixar Apostila (PDF)</button>
-        </div>
-        <div class="apostila-card">
-          <h3>Referências Normativas (ABNT NBR 6023)</h3>
-          <ul class="references-list">
-            <li>BRASIL. Código Penal Militar. Decreto-Lei nº 1.001, de 21 de outubro de 1969. Compilado com as
-              alterações da Lei nº 14.688/2023. Disponível em:
-              https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001compilado.htm</li>
-            <li>BRASIL. Constituição da República Federativa do Brasil. Constituição de 1988. Compilada. Disponível em:
-              https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm</li>
-            <li>BRASIL. Lei nº 13.869, de 8 de julho de 2019. Define o crime de abuso de autoridade. Disponível em:
-              http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2019/lei/l13869.htm</li>
-            <li>BRASIL. Lei nº 14.688, de 30 de maio de 2023. Altera o Decreto-Lei nº 1.001/1969 (Código Penal Militar).
-              Disponível em: http://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14688.htm</li>
-            <li>MINAS GERAIS. Lei Estadual nº 14.310, de 28 de junho de 2002. Código de Ética e Disciplina Militar
-              (CEDM). Disponível em: https://www.almg.gov.br/</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Tooltip Popover -->
-  <div id="tooltip-popover" class="tooltip-popover hidden">
-    <div class="tooltip-backdrop" id="tooltip-backdrop"></div>
-    <div class="tooltip-content">
-      <div class="tooltip-header">
-        <span class="tooltip-article-title" id="tooltip-article-title"></span>
-        <button class="btn-close-tooltip" id="btn-close-tooltip">×</button>
-      </div>
-      <div class="tooltip-body">
-        <div class="tooltip-section-item">
-          <h4>Texto Legal Integral</h4>
-          <p id="tooltip-text-legal"></p>
-        </div>
-        <div class="tooltip-section-item">
-          <h4>Legislação de Regência</h4>
-          <p id="tooltip-regencia"></p>
-        </div>
-        <div class="tooltip-section-item">
-          <h4>Jurisprudência TJMMG (Resumo Didático Anonimizado)</h4>
-          <p id="tooltip-jurisprudencia"></p>
-        </div>
-        <div class="tooltip-section-item">
-          <h4>Link Oficial</h4>
-          <a id="tooltip-link-oficial" target="_blank" rel="noopener noreferrer">Acessar no Planalto / ALMG</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notification Toast -->
-  <div id="toast" class="toast hidden">
-    <div class="toast-content">
-      <span class="toast-icon" id="toast-icon">ℹ️</span>
-      <span class="toast-message" id="toast-message"></span>
-    </div>
-  </div>
-
-  <script src="assets/app.js"></script>
+    <script src="assets/tooltips.js"></script>
+    <script src="assets/app.js"></script>
 </body>
 
 </html>

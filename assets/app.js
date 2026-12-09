@@ -1,9 +1,8 @@
 /* =========================================
    DidáticaIA v4.0 — Portal dos Discentes
-   Application Logic (Open Access, No Login)
+   Application Logic (Open Access)
    ========================================= */
 
-// --- Configuration ---
 const CONFIG = {
     appName: 'DidáticaIA v4.0',
     course: 'Direito Penal Militar · CFS 2027 · EFAS / APM-PMMG',
@@ -15,22 +14,13 @@ const CONFIG = {
         { id: 'v5', title: 'Criativa Sintética Heráldica', desc: 'Liberdade criativa de layout (como na V4), com limitação de texto por slide e rigorosamente ancorada nas cores heráldicas da PMMG (cáqui, carvão, dourado).', tags: ['Layout livre', 'Heráldica', 'Cores PMMG'], status: 'pendente', decks: 3 },
     ],
     driveBaseUrl: 'https://drive.google.com/drive/folders/',
+    driveUrls: {}, // Coordenador: preencha com os links institucionais, ex.: { 'v1-1': 'https://drive.google.com/...' }
     pptxBaseUrl: 'assets/slides/',
     pdfBaseUrl: 'assets/slides/',
 };
 
-// --- DOM Elements ---
-const decksGrid = document.getElementById('decks-grid');
-const apostilaSection = document.getElementById('apostila-section');
-const tooltipPopover = document.getElementById('tooltip-popover');
-const btnCloseTooltip = document.getElementById('btn-close-tooltip');
-const toast = document.getElementById('toast');
-const toastMessage = document.getElementById('toast-message');
-const toastIcon = document.getElementById('toast-icon');
-const tooltipBackdrop = document.getElementById('tooltip-backdrop');
-
 // --- Legal Articles Database (Tooltip Engine) ---
-const LEGAL_ARTICLES = {
+const LEGAL_ARTICLES = window.LEGAL_ARTICLES_DB || {
     art9: {
         title: 'Art. 9º — Código Penal Militar',
         texto: 'Art. 9º. Considera-se crime militar em tempo de paz o praticado por militar contra militar, ou por civil contra militar, em razão do serviço, ou em lugar sujeito à administração militar, ou ainda o praticado por militar contra civil, quando a conduta estiver relacionada com o serviço militar.',
@@ -96,20 +86,9 @@ const LEGAL_ARTICLES = {
     }
 };
 
-// --- Toast Notification ---
-function showToast(message, type = 'info') {
-    toastIcon.textContent = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
-    toastMessage.textContent = message;
-    toast.classList.remove('hidden');
-    setTimeout(() => {
-        toast.classList.add('hidden');
-    }, 4000);
-}
-
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
     initTooltips();
-    initApostila();
     renderDecks('v1');
 });
 
@@ -118,6 +97,7 @@ function renderDecks(versionId) {
     const version = CONFIG.versions.find(v => v.id === versionId);
     if (!version) return;
 
+    const decksGrid = document.getElementById('decks-grid');
     decksGrid.innerHTML = '';
 
     for (let i = 1; i <= version.decks; i++) {
@@ -140,38 +120,47 @@ function renderDecks(versionId) {
     }
 }
 
-// --- Actions (FIXED - all functional) ---
+/* Nomes canônicos: deck-01_V1_DPM_CFS2027_EFAS.pptx (padding + maiúsculas) */
+function deckFileName(versionId, deckNum, ext) {
+    const pad = String(deckNum).padStart(2, '0');
+    return `deck-${pad}_${String(versionId).toUpperCase()}_DPM_CFS2027_EFAS.${ext}`;
+}
+function deckHtmlUrl(versionId, deckNum) {
+    const pad = String(deckNum).padStart(2, '0');
+    return `slides-html/${String(versionId).toLowerCase()}/deck-${pad}.html`;
+}
+function downloadFile(url, label) {
+    fetch(url, { method: 'HEAD' })
+        .then((res) => {
+            if (!res.ok) throw new Error('not-found');
+            const a = document.createElement('a');
+            a.href = url; a.download = url.split('/').pop(); document.body.appendChild(a); a.click(); a.remove();
+            if (typeof showToast === 'function') showToast(`Baixando ${label}…`, 'success');
+        })
+        .catch(() => { if (typeof showToast === 'function') showToast(`Arquivo ${label} não encontrado no servidor. Contate a coordenação.`, 'error'); });
+}
+
+// --- Actions ---
 window.loadDeck = function (versionId, deckNum = 1) {
     renderDecks(versionId);
-    showToast(`Carregando Deck ${deckNum} — Versão ${versionId.toUpperCase()}`, 'info');
+    window.open(deckHtmlUrl(versionId, deckNum), '_blank', 'noopener');
+    if (typeof showToast === 'function') showToast(`Abrindo Deck ${deckNum} — Versão ${versionId.toUpperCase()} (HTML nativo)…`, 'info');
 };
 
 window.openDrive = function (versionId, deckNum = 1) {
-    const url = `${CONFIG.driveBaseUrl}didaticaia-${versionId}-deck${deckNum}`;
-    window.open(url, '_blank');
-    showToast('Abrindo Google Drive...', 'info');
+    const configured = (CONFIG.driveUrls || {})[`${versionId}-${deckNum}`];
+    if (configured) { window.open(configured, '_blank', 'noopener'); return; }
+    window.open('https://drive.google.com/drive/u/0/my-drive', '_blank', 'noopener');
+    downloadFile(`${CONFIG.pptxBaseUrl}${deckFileName(versionId, deckNum, 'pptx')}`, 'PPTX');
+    if (typeof showToast === 'function') showToast('Drive aberto e PPTX baixado: arraste o arquivo para a pasta institucional.', 'info');
 };
 
 window.downloadPPTX = function (versionId, deckNum = 1) {
-    const filename = `deck-${deckNum}_${versionId}_DPM_CFS2027_EFAS.pptx`;
-    const url = `${CONFIG.pptxBaseUrl}${filename}`;
-    fetch(url, { method: 'HEAD' }).then(() => {
-        window.location.href = url;
-        showToast('Baixando PPTX...', 'success');
-    }).catch(() => {
-        showToast('Arquivo PPTX não encontrado no servidor. Entre em contato com a coordenação.', 'error');
-    });
+    downloadFile(`${CONFIG.pptxBaseUrl}${deckFileName(versionId, deckNum, 'pptx')}`, 'PPTX');
 };
 
 window.downloadPDF = function (versionId, deckNum = 1) {
-    const filename = `deck-${deckNum}_${versionId}_DPM_CFS2027_EFAS.pdf`;
-    const url = `${CONFIG.pdfBaseUrl}${filename}`;
-    fetch(url, { method: 'HEAD' }).then(() => {
-        window.location.href = url;
-        showToast('Baixando PDF...', 'success');
-    }).catch(() => {
-        showToast('Arquivo PDF não encontrado no servidor. Entre em contato com a coordenação.', 'error');
-    });
+    downloadFile(`${CONFIG.pdfBaseUrl}${deckFileName(versionId, deckNum, 'pdf')}`, 'PDF');
 };
 
 // --- Tooltips ---
@@ -192,11 +181,11 @@ function initTooltips() {
         });
     });
 
-    btnCloseTooltip.addEventListener('click', hideTooltip);
-    tooltipBackdrop.addEventListener('click', hideTooltip);
+    document.getElementById('btn-close-tooltip').addEventListener('click', hideTooltip);
 
     document.addEventListener('click', (e) => {
-        if (tooltipPopover.classList.contains('active') && !tooltipPopover.contains(e.target)) {
+        const popover = document.getElementById('tooltip-popover');
+        if (popover.classList.contains('active') && !popover.contains(e.target)) {
             hideTooltip();
         }
     });
@@ -213,21 +202,13 @@ function showTooltip(articleKey) {
     document.getElementById('tooltip-link-oficial').href = article.link;
     document.getElementById('tooltip-link-oficial').textContent = `Acessar no Planalto / ALMG — ${article.title}`;
 
-    tooltipPopover.classList.add('active');
+    document.getElementById('tooltip-popover').classList.add('active');
 }
 
 function hideTooltip() {
-    tooltipPopover.classList.remove('active');
-}
-
-// --- Apostila ---
-function initApostila() {
-    // Apostila section is always visible for students
+    document.getElementById('tooltip-popover').classList.remove('active');
 }
 
 window.downloadApostila = function () {
-    showToast('Apostila em breve disponível para download no Google Drive institucional.', 'info');
+    alert('Download da Apostila (PDF) — Em breve disponível no Google Drive institucional.');
 };
-
-// --- Global exposure for inline handlers ---
-window.renderDecks = renderDecks;
