@@ -4,77 +4,262 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
-    <title>DidáticaIA v4.0 — Portal dos Discentes (CFS 2027 · EFAS)</title>
+    <link rel="icon" href="media/escudo_pmmg.png" />
+    <title>DidáticaIA v4.1 — Portal dos Discentes (CFS 2027 · EFAS)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css" />
 </head>
 
-<body class="antialiased selection:bg-[#A8925A]/30 selection:text-foreground">
-    <!-- Header -->
+<body>
     <header class="portal-header">
         <div class="header-container">
             <div class="header-brand">
-                <img src="assets/escudo_pmmg.png" alt="PMMG" class="brand-logo" />
+                <div class="brand-logo">
+                    <img src="media/escudo_pmmg.png" alt="PMMG" />
+                </div>
                 <div class="brand-info">
-                    <h2>DidáticaIA v4.0</h2>
+                    <h2>DidáticaIA <span class="version-badge">v4.1</span></h2>
                     <span class="portal-type">Portal dos Discentes — Aberto / Sem Senha</span>
                 </div>
             </div>
-            <nav class="header-nav">
+            <nav class="header-nav" aria-label="Navegação do portal">
+                <a class="nav-link" href="#decks">Slides</a>
+                <a class="nav-link" href="#galeria">Galeria</a>
+                <a class="nav-link" href="#animacoes">Animações</a>
+                <a class="nav-link" href="#temas">Temas</a>
+                <a class="nav-link" href="#apostila-section">Apostila</a>
                 <a href="https://tuliosantosfonsecadireito-web.github.io/didaticaia-coordenador-docentes-cfs2027/"
-                    target="_blank" class="btn-coordenador">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z" />
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z" />
-                    </svg>
+                    target="_blank" rel="noopener" class="btn-coordenador">
                     Portal Coordenador
                 </a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="portal-main">
-        <!-- Hero -->
+        <!-- Hero editorial -->
         <section class="hero-section">
-            <div class="hero-content">
-                <h1>Bem-vindo, Discente</h1>
-                <p>DidáticaIA v4.0 — Direito Penal Militar · CFS 2027 · EFAS / APM-PMMG</p>
-                <p class="hero-note">Acesso aberto — sem necessidade de senha. Todos os materiais estão disponíveis para
-                    estudo.</p>
-                <div class="hero-stats">
-                    <div class="stat-card">
-                        <span class="stat-number">5</span>
-                        <span class="stat-label">Versões de Slides</span>
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="badge">● Acesso Aberto</span>
+                        <span class="badge">● Sem Senha</span>
+                        <span class="badge">● 100% Liberado</span>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number">3</span>
-                        <span class="stat-label">Decks por versão</span>
+                    <h1>Direito Penal Militar</h1>
+                    <p class="hero-subtitle">DidáticaIA v4.1 — CFS 2027 · EFAS / APM-PMMG</p>
+                    <p class="hero-note">Todos os materiais estão disponíveis para estudo: cinco versões de slides,
+                        decks em HTML com tooltips em todas as citações legais, PPTX e PDF. Escolha a versão e comece.
+                    </p>
+                    <div class="hero-ctas">
+                        <a class="btn-hero-primary" href="#decks">Ver decks de slides</a>
+                        <a class="btn-hero-ghost" href="#galeria">Ver galeria</a>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Materiais liberados</span>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Versões de Slides</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Decks Disponíveis</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Materiais Liberados</span>
+                        </div>
                     </div>
                 </div>
+                <figure class="hero-media">
+                    <img src="media/01_capa_dpm_cfs2027.jpg"
+                        alt="Capa do material de Direito Penal Militar — CFS 2027" />
+                    <figcaption>Material oficial do componente curricular · EFAS/APM-PMMG</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- Slide Decks -->
-        <section class="decks-section">
-            <h2 class="section-title">Decks de Slides Disponíveis</h2>
-            <p class="section-desc">Escolha a versão de slides que deseja estudar. Todas as versões estão homologadas
-                para uso dos discentes.</p>
-            <div class="decks-grid" id="decks-grid">
-                <!-- Decks injected by JS -->
+        <!-- Decks com abas de versão -->
+        <section class="section-block" id="decks">
+            <div class="section-header">
+                <h2 class="section-title">Decks de Slides Disponíveis</h2>
+                <p class="section-desc">Escolha a versão e o deck para estudar em HTML, baixar o PPTX/PDF ou abrir no
+                    Google Drive. Toque na imagem do deck para abrir os slides.</p>
+            </div>
+            <div class="version-tabs" id="version-tabs" role="tablist" aria-label="Versões de slides"></div>
+            <div class="decks-grid" id="decks-grid"></div>
+        </section>
+
+        <!-- Galeria visual dos slides -->
+        <section class="section-block" id="galeria">
+            <div class="section-header">
+                <h2 class="section-title">Galeria de Slides</h2>
+                <p class="section-desc">Imagens reais dos slides ilustrados do material. Toque em uma imagem para abrir
+                    o deck correspondente em HTML, com tooltips em todas as citações legais.</p>
+            </div>
+            <div class="gallery-track">
+                <a class="gallery-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d1_s04.webp" alt="Slide ilustrado do Deck 1" loading="lazy" />
+                    <figcaption>Deck 1<span>Fundamentos e competência</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d1_s20.webp" alt="Slide ilustrado do Deck 1" loading="lazy" />
+                    <figcaption>Deck 1<span>Fundamentos e competência</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d1_s42.webp" alt="Slide ilustrado do Deck 1" loading="lazy" />
+                    <figcaption>Deck 1<span>Fundamentos e competência</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d2_s01.webp" alt="Slide ilustrado do Deck 2" loading="lazy" />
+                    <figcaption>Deck 2<span>Crimes, excludentes e disciplina</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d2_s21.webp" alt="Slide ilustrado do Deck 2" loading="lazy" />
+                    <figcaption>Deck 2<span>Crimes, excludentes e disciplina</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d2_s47.webp" alt="Slide ilustrado do Deck 2" loading="lazy" />
+                    <figcaption>Deck 2<span>Crimes, excludentes e disciplina</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d3_s01.webp" alt="Slide ilustrado do Deck 3" loading="lazy" />
+                    <figcaption>Deck 3<span>Crimes específicos e REDS</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d3_s24.webp" alt="Slide ilustrado do Deck 3" loading="lazy" />
+                    <figcaption>Deck 3<span>Crimes específicos e REDS</span></figcaption>
+                </a>
+                <a class="gallery-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <img src="media/slides/sl_d3_s57.webp" alt="Slide ilustrado do Deck 3" loading="lazy" />
+                    <figcaption>Deck 3<span>Crimes específicos e REDS</span></figcaption>
+                </a>
+            </div>
+        </section>
+
+        <!-- Animações didáticas -->
+        <section class="section-block" id="animacoes">
+            <div class="section-header">
+                <h2 class="section-title">Animações Didáticas</h2>
+                <p class="section-desc">Recursos visuais animados do material original para fixar os pontos centrais de
+                    cada tema.</p>
+            </div>
+            <div class="anim-grid">
+                <figure class="anim-card">
+                    <img src="media/anim_01_radar_art9_competencia.gif"
+                        alt="Animação: radar da competência do Art. 9º do CPM" loading="lazy" />
+                    <figcaption><strong>Radar da competência</strong><span>Art. 9º do Código Penal Militar</span>
+                    </figcaption>
+                </figure>
+                <figure class="anim-card">
+                    <img src="media/anim_02_matriz_excludentes_cpm.gif" alt="Animação: matriz de excludentes do CPM"
+                        loading="lazy" />
+                    <figcaption><strong>Matriz de excludentes</strong><span>Ilicitude e operacionalidade</span>
+                    </figcaption>
+                </figure>
+                <figure class="anim-card">
+                    <img src="media/anim_03_cronometro_desercao_art187.gif"
+                        alt="Animação: cronômetro da deserção do Art. 187" loading="lazy" />
+                    <figcaption><strong>Cronômetro da deserção</strong><span>Art. 187 do Código Penal Militar</span>
+                    </figcaption>
+                </figure>
+                <figure class="anim-card">
+                    <img src="media/anim_04_scanner_domicilio_art226.gif"
+                        alt="Animação: scanner do domicílio do Art. 226" loading="lazy" />
+                    <figcaption><strong>Scanner do domicílio</strong><span>Art. 226 do Código Penal Militar</span>
+                    </figcaption>
+                </figure>
+                <figure class="anim-card">
+                    <img src="media/anim_05_auditoria_reds_art312.gif" alt="Animação: auditoria do REDS do Art. 312"
+                        loading="lazy" />
+                    <figcaption><strong>Auditoria do REDS</strong><span>Art. 312 do Código Penal Militar</span>
+                    </figcaption>
+                </figure>
+                <figure class="anim-card">
+                    <img src="media/anim_06_arquitetura_curricular_30ha.gif"
+                        alt="Animação: arquitetura curricular de 30 horas-aula" loading="lazy" />
+                    <figcaption><strong>Arquitetura curricular</strong><span>30 horas-aula do componente</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Temas do conteúdo -->
+        <section class="section-block" id="temas">
+            <div class="section-header">
+                <h2 class="section-title">Temas do Conteúdo</h2>
+                <p class="section-desc">Percurso visual do material, do fundamento à prática do sargento multiplicador.
+                    Toque em um tema para abrir o deck correspondente.</p>
+            </div>
+            <div class="tema-list">
+                <a class="tema-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/02_competencia_jm_art9_cpm.jpg"
+                            alt="Competência da Justiça Militar" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Competência da Justiça Militar</strong><span>Art. 9º do CPM · crime
+                            militar em tempo de paz</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/03_hierarquia_disciplina_superior.jpg"
+                            alt="Hierarquia e disciplina" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Hierarquia e disciplina</strong><span>Superioridade, deveres e
+                            valores militares</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-01.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/04_excludentes_ilicitude_operacional.jpg"
+                            alt="Excludentes de ilicitude" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Excludentes de ilicitude</strong><span>Operacionalidade e uso
+                            legítimo da força</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/05_autoridade_disciplina_insubordinacao.jpg"
+                            alt="Autoridade e insubordinação" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Autoridade e insubordinação</strong><span>Art. 163 do CPM · recusa
+                            de obediência</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/06_publicacao_critica_indevida_art166.jpg"
+                            alt="Publicação crítica indevida" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Publicação crítica indevida</strong><span>Art. 166 do CPM ·
+                            liberdade de expressão do militar</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-02.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/07_desercao_abandono_missao_arts187_195_196.jpg"
+                            alt="Deserção e abandono de missão" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Deserção e abandono de missão</strong><span>Arts. 187, 195 e 196 do
+                            CPM</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/08_inviolabilidade_domicilio_art226.jpg"
+                            alt="Inviolabilidade do domicílio" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Inviolabilidade do domicílio</strong><span>Art. 226 do CPM · busca
+                            domiciliar</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/09_falsidade_ideologica_reds_art312.jpg"
+                            alt="Falsidade ideológica no REDS" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Falsidade ideológica no REDS</strong><span>Art. 312 do CPM ·
+                            registro de ocorrência</span></span>
+                </a>
+                <a class="tema-item" href="slides-html/v1/deck-03.html" target="_blank" rel="noopener">
+                    <span class="tema-thumb"><img src="media/10_sargento_multiplicador_simbolos.jpg"
+                            alt="Sargento multiplicador" loading="lazy" /></span>
+                    <span class="tema-text"><strong>Sargento multiplicador</strong><span>Símbolos, liderança e
+                            multiplicação do conhecimento</span></span>
+                </a>
             </div>
         </section>
 
         <!-- Tooltip Engine -->
-        <section class="tooltip-section">
-            <h2 class="section-title">Motor de Tooltips Normativos & Jurisprudência TJMMG</h2>
-            <p class="section-desc">Clique nos artigos citados para visualizar o texto legal integral, resumo de acórdão
-                do TJMMG e link direto para o Planalto/ALMG.</p>
+        <section class="section-block" id="tooltips">
+            <div class="section-header">
+                <h2 class="section-title">Tooltips Normativos & Jurisprudência TJMMG</h2>
+                <p class="section-desc">Toque ou clique nos artigos citados para ver o texto legal, a legislação de
+                    regência, um resumo de acórdão do TJMMG e o link oficial. Nos slides em HTML, todas as citações têm
+                    tooltip.</p>
+            </div>
             <div class="tooltip-demo">
                 <span class="legal-term" data-article="art9">Art. 9º CPM</span>,
                 <span class="legal-term" data-article="art163">Art. 163 CPM</span>,
@@ -89,8 +274,12 @@
         </section>
 
         <!-- Apostila & References -->
-        <section class="apostila-section" id="apostila-section">
-            <h2 class="section-title">Apostila & Referências ABNT NBR 6023</h2>
+        <section class="section-block" id="apostila-section">
+            <div class="section-header">
+                <h2 class="section-title">Apostila & Referências ABNT NBR 6023</h2>
+                <p class="section-desc">Material didático completo, com referências normativas conforme a ABNT NBR 6023.
+                </p>
+            </div>
             <div class="apostila-content">
                 <div class="apostila-card">
                     <h3>Apostila de Direito Penal Militar — CFS 2027</h3>
@@ -120,12 +309,26 @@
         </section>
     </main>
 
+    <footer class="portal-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="media/escudo_pmmg.png" alt="PMMG" />
+                <div>
+                    <strong>DidáticaIA v4.1</strong>
+                    <span>Direito Penal Militar · CFS 2027 · EFAS/APM-PMMG</span>
+                </div>
+            </div>
+            <p>Portal dos Discentes — acesso aberto para estudo.</p>
+        </div>
+    </footer>
+
     <!-- Tooltip Popover -->
     <div id="tooltip-popover" class="tooltip-popover hidden">
-        <div class="tooltip-content">
+        <div class="tooltip-backdrop" id="tooltip-backdrop"></div>
+        <div class="tooltip-content" role="dialog" aria-modal="true" aria-labelledby="tooltip-article-title">
             <div class="tooltip-header">
                 <span class="tooltip-article-title" id="tooltip-article-title"></span>
-                <button class="btn-close-tooltip" id="btn-close-tooltip">×</button>
+                <button class="btn-close-tooltip" id="btn-close-tooltip" aria-label="Fechar">×</button>
             </div>
             <div class="tooltip-body">
                 <div class="tooltip-section-item">
@@ -146,6 +349,13 @@
                         ALMG</a>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+        <div class="toast-content">
+            <span class="toast-icon" id="toast-icon">ℹ️</span>
+            <span class="toast-message" id="toast-message"></span>
         </div>
     </div>
 

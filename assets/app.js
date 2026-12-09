@@ -89,31 +89,57 @@ const LEGAL_ARTICLES = window.LEGAL_ARTICLES_DB || {
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
     initTooltips();
+    renderVersionTabs('v1');
     renderDecks('v1');
 });
 
 // --- Render Decks ---
+const DECK_THUMBS = { 1: 'media/slides/sl_d1_s04.webp', 2: 'media/slides/sl_d2_s01.webp', 3: 'media/slides/sl_d3_s01.webp' };
+function renderVersionTabs(activeId) {
+    const wrap = document.getElementById('version-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    CONFIG.versions.forEach((v) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'version-tab' + (v.id === activeId ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', v.id === activeId ? 'true' : 'false');
+        btn.innerHTML = `${v.id.toUpperCase()} <small>${v.title}</small>`;
+        btn.addEventListener('click', () => selectVersion(v.id));
+        wrap.appendChild(btn);
+    });
+}
+window.selectVersion = function (versionId) { renderDecks(versionId); };
 function renderDecks(versionId) {
     const version = CONFIG.versions.find(v => v.id === versionId);
     if (!version) return;
 
     const decksGrid = document.getElementById('decks-grid');
+    if (!decksGrid) return;
+    renderVersionTabs(versionId);
     decksGrid.innerHTML = '';
 
     for (let i = 1; i <= version.decks; i++) {
         const deckCard = document.createElement('div');
         deckCard.className = 'deck-card';
         deckCard.innerHTML = `
-      <div class="deck-header">
-        <span class="deck-version">${versionId.toUpperCase()}</span>
-        <span class="deck-title">Deck ${i} — ${version.title}</span>
-      </div>
-      <p class="deck-desc">${version.desc}</p>
-      <div class="deck-actions">
-        <button class="btn-version-action btn-visualizar" onclick="loadDeck('${versionId}', ${i})">👁️ Visualizar</button>
-        <button class="btn-version-action btn-drive" onclick="openDrive('${versionId}', ${i})">🌐 Drive</button>
-        <button class="btn-version-action btn-pptx" onclick="downloadPPTX('${versionId}', ${i})">📄 PPTX</button>
-        <button class="btn-version-action btn-pdf" onclick="downloadPDF('${versionId}', ${i})">📥 PDF</button>
+      <button type="button" class="deck-thumb" onclick="loadDeck('${versionId}', ${i})" aria-label="Abrir Deck ${i} — ${version.title} em HTML">
+        <img src="${DECK_THUMBS[i]}" alt="Slide de abertura do Deck ${i}" loading="lazy" />
+      </button>
+      <div class="deck-body">
+        <div class="deck-header">
+          <span class="deck-version">${versionId.toUpperCase()}</span>
+          <span class="deck-title">Deck ${i} — ${version.title}</span>
+        </div>
+        <p class="deck-desc">${version.desc}</p>
+        <p class="deck-meta">6 slides · HTML interativo, PPTX e PDF</p>
+        <div class="deck-actions">
+          <button class="btn-version-action btn-visualizar" onclick="loadDeck('${versionId}', ${i})">👁️ Visualizar</button>
+          <button class="btn-version-action btn-drive" onclick="openDrive('${versionId}', ${i})">🌐 Drive</button>
+          <button class="btn-version-action btn-pptx" onclick="downloadPPTX('${versionId}', ${i})">📄 PPTX</button>
+          <button class="btn-version-action btn-pdf" onclick="downloadPDF('${versionId}', ${i})">📥 PDF</button>
+        </div>
       </div>
     `;
         decksGrid.appendChild(deckCard);
@@ -163,36 +189,47 @@ window.downloadPDF = function (versionId, deckNum = 1) {
     downloadFile(`${CONFIG.pdfBaseUrl}${deckFileName(versionId, deckNum, 'pdf')}`, 'PDF');
 };
 
+// --- Toast ---
+let toastTimer = null;
+function showToast(message, type = 'info') {
+    const toast = document.getElementById('toast'), icon = document.getElementById('toast-icon'), msg = document.getElementById('toast-message');
+    if (!toast || !msg) return;
+    if (icon) icon.textContent = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+    msg.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
+}
+
 // --- Tooltips ---
 function initTooltips() {
     const terms = document.querySelectorAll('.legal-term');
     terms.forEach(term => {
-        term.addEventListener('click', (e) => {
-            e.preventDefault();
-            const articleKey = term.getAttribute('data-article');
-            showTooltip(articleKey);
-        });
+        term.setAttribute('tabindex', '0');
+        term.setAttribute('role', 'button');
+        const open = () => showTooltip(term.getAttribute('data-article'));
+        term.addEventListener('click', (e) => { e.preventDefault(); open(); });
         term.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                const articleKey = term.getAttribute('data-article');
-                showTooltip(articleKey);
-            }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         });
     });
 
-    document.getElementById('btn-close-tooltip').addEventListener('click', hideTooltip);
+    const closeBtn = document.getElementById('btn-close-tooltip');
+    const backdrop = document.getElementById('tooltip-backdrop');
+    if (closeBtn) closeBtn.addEventListener('click', hideTooltip);
+    if (backdrop) backdrop.addEventListener('click', hideTooltip);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTooltip(); });
 
     document.addEventListener('click', (e) => {
         const popover = document.getElementById('tooltip-popover');
-        if (popover.classList.contains('active') && !popover.contains(e.target)) {
+        if (popover && popover.classList.contains('active') && !popover.contains(e.target)) {
             hideTooltip();
         }
     });
 }
 
 function showTooltip(articleKey) {
-    const article = LEGAL_ARTICLES[articleKey];
+    const article = (typeof window.legalArticle === 'function' ? window.legalArticle(articleKey) : null) || LEGAL_ARTICLES[articleKey];
     if (!article) return;
 
     document.getElementById('tooltip-article-title').textContent = article.title;
@@ -202,13 +239,16 @@ function showTooltip(articleKey) {
     document.getElementById('tooltip-link-oficial').href = article.link;
     document.getElementById('tooltip-link-oficial').textContent = `Acessar no Planalto / ALMG — ${article.title}`;
 
-    document.getElementById('tooltip-popover').classList.add('active');
+    const popover = document.getElementById('tooltip-popover');
+    popover.classList.remove('hidden');
+    popover.classList.add('active');
 }
 
 function hideTooltip() {
-    document.getElementById('tooltip-popover').classList.remove('active');
+    const popover = document.getElementById('tooltip-popover');
+    if (popover) popover.classList.remove('active');
 }
 
 window.downloadApostila = function () {
-    alert('Download da Apostila (PDF) — Em breve disponível no Google Drive institucional.');
+    showToast('Apostila em breve disponível para download no Google Drive institucional.', 'info');
 };
