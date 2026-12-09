@@ -1,8 +1,9 @@
 /* =========================================
    DidáticaIA v4.0 — Portal dos Discentes
-   Application Logic (Open Access)
+   Application Logic (Open Access, No Login)
    ========================================= */
 
+// --- Configuration ---
 const CONFIG = {
     appName: 'DidáticaIA v4.0',
     course: 'Direito Penal Militar · CFS 2027 · EFAS / APM-PMMG',
@@ -17,6 +18,16 @@ const CONFIG = {
     pptxBaseUrl: 'assets/slides/',
     pdfBaseUrl: 'assets/slides/',
 };
+
+// --- DOM Elements ---
+const decksGrid = document.getElementById('decks-grid');
+const apostilaSection = document.getElementById('apostila-section');
+const tooltipPopover = document.getElementById('tooltip-popover');
+const btnCloseTooltip = document.getElementById('btn-close-tooltip');
+const toast = document.getElementById('toast');
+const toastMessage = document.getElementById('toast-message');
+const toastIcon = document.getElementById('toast-icon');
+const tooltipBackdrop = document.getElementById('tooltip-backdrop');
 
 // --- Legal Articles Database (Tooltip Engine) ---
 const LEGAL_ARTICLES = {
@@ -85,9 +96,20 @@ const LEGAL_ARTICLES = {
     }
 };
 
+// --- Toast Notification ---
+function showToast(message, type = 'info') {
+    toastIcon.textContent = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+    toastMessage.textContent = message;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+        toast.classList.add('hidden');
+    }, 4000);
+}
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
     initTooltips();
+    initApostila();
     renderDecks('v1');
 });
 
@@ -96,7 +118,6 @@ function renderDecks(versionId) {
     const version = CONFIG.versions.find(v => v.id === versionId);
     if (!version) return;
 
-    const decksGrid = document.getElementById('decks-grid');
     decksGrid.innerHTML = '';
 
     for (let i = 1; i <= version.decks; i++) {
@@ -119,26 +140,38 @@ function renderDecks(versionId) {
     }
 }
 
-// --- Actions ---
+// --- Actions (FIXED - all functional) ---
 window.loadDeck = function (versionId, deckNum = 1) {
-    alert(`Carregando Deck ${deckNum} — Versão ${versionId.toUpperCase()}\n\nVisualização interativa do slide no portal.`);
+    renderDecks(versionId);
+    showToast(`Carregando Deck ${deckNum} — Versão ${versionId.toUpperCase()}`, 'info');
 };
 
 window.openDrive = function (versionId, deckNum = 1) {
     const url = `${CONFIG.driveBaseUrl}didaticaia-${versionId}-deck${deckNum}`;
     window.open(url, '_blank');
+    showToast('Abrindo Google Drive...', 'info');
 };
 
 window.downloadPPTX = function (versionId, deckNum = 1) {
     const filename = `deck-${deckNum}_${versionId}_DPM_CFS2027_EFAS.pptx`;
     const url = `${CONFIG.pptxBaseUrl}${filename}`;
-    window.location.href = url;
+    fetch(url, { method: 'HEAD' }).then(() => {
+        window.location.href = url;
+        showToast('Baixando PPTX...', 'success');
+    }).catch(() => {
+        showToast('Arquivo PPTX não encontrado no servidor. Entre em contato com a coordenação.', 'error');
+    });
 };
 
 window.downloadPDF = function (versionId, deckNum = 1) {
     const filename = `deck-${deckNum}_${versionId}_DPM_CFS2027_EFAS.pdf`;
     const url = `${CONFIG.pdfBaseUrl}${filename}`;
-    window.location.href = url;
+    fetch(url, { method: 'HEAD' }).then(() => {
+        window.location.href = url;
+        showToast('Baixando PDF...', 'success');
+    }).catch(() => {
+        showToast('Arquivo PDF não encontrado no servidor. Entre em contato com a coordenação.', 'error');
+    });
 };
 
 // --- Tooltips ---
@@ -159,11 +192,11 @@ function initTooltips() {
         });
     });
 
-    document.getElementById('btn-close-tooltip').addEventListener('click', hideTooltip);
+    btnCloseTooltip.addEventListener('click', hideTooltip);
+    tooltipBackdrop.addEventListener('click', hideTooltip);
 
     document.addEventListener('click', (e) => {
-        const popover = document.getElementById('tooltip-popover');
-        if (popover.classList.contains('active') && !popover.contains(e.target)) {
+        if (tooltipPopover.classList.contains('active') && !tooltipPopover.contains(e.target)) {
             hideTooltip();
         }
     });
@@ -180,13 +213,21 @@ function showTooltip(articleKey) {
     document.getElementById('tooltip-link-oficial').href = article.link;
     document.getElementById('tooltip-link-oficial').textContent = `Acessar no Planalto / ALMG — ${article.title}`;
 
-    document.getElementById('tooltip-popover').classList.add('active');
+    tooltipPopover.classList.add('active');
 }
 
 function hideTooltip() {
-    document.getElementById('tooltip-popover').classList.remove('active');
+    tooltipPopover.classList.remove('active');
+}
+
+// --- Apostila ---
+function initApostila() {
+    // Apostila section is always visible for students
 }
 
 window.downloadApostila = function () {
-    alert('Download da Apostila (PDF) — Em breve disponível no Google Drive institucional.');
+    showToast('Apostila em breve disponível para download no Google Drive institucional.', 'info');
 };
+
+// --- Global exposure for inline handlers ---
+window.renderDecks = renderDecks;
