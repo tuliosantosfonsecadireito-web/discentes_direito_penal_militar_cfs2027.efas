@@ -208,7 +208,7 @@ function initTooltips() {
         term.setAttribute('tabindex', '0');
         term.setAttribute('role', 'button');
         const open = () => showTooltip(term.getAttribute('data-article'));
-        term.addEventListener('click', (e) => { e.preventDefault(); open(); });
+        term.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); open(); });
         term.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         });
@@ -250,5 +250,5 @@ function hideTooltip() {
 }
 
 window.downloadApostila = function () {
-    showToast('Apostila em breve disponível para download no Google Drive institucional.', 'info');
+    downloadFile('assets/apostila_dpm_cfs2027.pdf', 'Apostila');
 };

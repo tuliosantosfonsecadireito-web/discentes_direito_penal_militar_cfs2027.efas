@@ -290,6 +290,9 @@ window.LEGAL_ARTICLES_DB = {
 };
 function legalArticle(key) {
   if (window.LEGAL_ARTICLES_DB[key]) return window.LEGAL_ARTICLES_DB[key];
+  var ALIAS={'art9':'cpm-9','art163':'cpm-163','art187':'cpm-187','art203':'cpm-203','art226':'cpm-226','art298':'cpm-298','art305':'cpm-305','lei13869':'lei-13869-2019','cf88':'cf88-art5'};
+  if (ALIAS[key]) { var ak=ALIAS[key]; if (window.LEGAL_ARTICLES_DB[ak]) return window.LEGAL_ARTICLES_DB[ak]; }
+  var am=/^art(\d+)$/.exec(key||''); if (am) { var ck='cpm-'+am[1]; if (window.LEGAL_ARTICLES_DB[ck]) return window.LEGAL_ARTICLES_DB[ck]; }
   const cpm = /^cpm-(\d+)$/.exec(key || '');
   if (cpm) return { title: 'Art. ' + cpm[1] + 'º CPM', texto: 'Art. ' + cpm[1] + 'º do Código Penal Militar. Consulte o texto integral no link oficial abaixo.', regencia: 'Código Penal Militar (Decreto-Lei nº 1.001/1969), atualizado pela Lei nº 14.688/2023.', jurisprudencia: 'Resumo didático: confira a jurisprudência atualizada do TJMMG/STJ no link oficial.', link: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001compilado.htm' };
   const cf = /^cf88-art(\d+)$/.exec(key || '');
@@ -314,7 +317,7 @@ function hideTooltip() {
 }
 function initTooltips() {
   document.querySelectorAll('.legal-term[data-article]').forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); showTooltip(el.getAttribute('data-article')); });
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showTooltip(el.getAttribute('data-article')); });
   });
   const close = document.getElementById('btn-close-tooltip');
   if (close) close.addEventListener('click', hideTooltip);

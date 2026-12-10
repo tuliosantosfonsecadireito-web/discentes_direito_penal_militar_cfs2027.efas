@@ -1735,3 +1735,14 @@ a {
         font-size: 1.4rem;
     }
 }
+/* v4.2 fixes: overflow + grid blowout */
+html,body{overflow-x:clip}
+.apostila-card{min-width:0}
+.references-list li{overflow-wrap:anywhere}
+.decks-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.anim-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.gallery-item{flex-basis:min(300px,85vw)}
+.header-nav{min-width:0}
+.hero-content,.section-block,.tema-item,.apostila-content{min-width:0}
+@media (max-width:1024px){.apostila-content{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.brand-info h2{white-space:normal}.stat-card{margin-right:14px;padding-right:14px}}
